@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>EHS AI 워크가이드 · 신입 보건관리자를 위한 AI 실무 미리보기</title>
+  <meta name="description" content="사수 없이 첫 출근하는 신입 보건관리자를 위한 AI 실무 활용 가이드 — 법정 일정 트래커, 현장 QR 모바일 MSDS, 경영진 보고 대시보드, AI 질문 문장 3종" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231081F9'/%3E%3Cpath d='M16 6l8 3.5v6.2c0 5-3.4 9.4-8 10.8-4.6-1.4-8-5.8-8-10.8V9.5L16 6z' fill='none' stroke='%23ffffff' stroke-width='2.2' stroke-linejoin='round'/%3E%3Cpath d='M12.5 16l2.4 2.4 4.6-4.8' fill='none' stroke='%23ffffff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="stylesheet" href="./styles.css" />
+
+  <script src="https://unpkg.com/lucide@latest" defer></script>
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">본문 바로가기</a>
+  <div id="scroll-progress-bar" class="scroll-progress-bar" aria-hidden="true"></div>
+
+  <!-- =========================================================
+       1. FLOATING FROSTED CAPSULE HEADER (KNDA)
+       ========================================================= -->
+  <header class="site-header" role="banner">
+    <div class="header-inner">
+      <a href="#hero" class="brand-link" aria-label="EHS AI 워크가이드 상단으로 이동">
+        <span class="brand-sub-text">반도체 EHS</span>
+        <span class="brand-divider" aria-hidden="true"></span>
+        <span class="brand-logo-text">EHS AI</span>
+      </a>
+
+      <nav class="nav-capsule" aria-label="주요 실무 도구 메뉴">
+        <a href="#tracker" class="nav-link" data-nav-target="tracker">일정 트래커</a>
+        <a href="#msds" class="nav-link" data-nav-target="msds">QR MSDS</a>
+        <a href="#dashboard" class="nav-link" data-nav-target="dashboard">대시보드</a>
+        <a href="#prompts" class="nav-link" data-nav-target="prompts">AI 질문 복사</a>
+      </nav>
+
+      <div class="header-right">
+        <a href="#security" class="header-cta">
+          <i data-lucide="shield-check" style="width:16px;height:16px;" aria-hidden="true"></i>
+          <span>보안 수칙</span>
+        </a>
+        <button type="button" id="mobile-menu-open" class="mobile-menu-btn" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mobile-drawer">
+          <i data-lucide="menu" style="width:20px;height:20px;" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div id="mobile-drawer" class="mobile-drawer" aria-hidden="true">
+    <div class="mobile-drawer-panel" role="dialog" aria-modal="true" aria-label="모바일 메뉴">
+      <div class="mobile-drawer-head">
+        <span class="brand-logo-text">EHS AI 워크가이드</span>
+        <button type="button" id="mobile-menu-close" aria-label="메뉴 닫기" style="width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;">
+          <i data-lucide="x" style="width:20px;height:20px;" aria-hidden="true"></i>
+        </button>
+      </div>
+      <nav class="mobile-drawer-links" aria-label="모바일 도구 이동">
+        <a href="#overview">AI로 할 수 있는 4가지 <i data-lucide="chevron-right" style="width:16px;height:16px;" aria-hidden="true"></i></a>
+        <a href="#tracker">01. 법정 의무 일정 트래커 <i data-lucide="chevron-right" style="width:16px;height:16px;" aria-hidden="true"></i></a>
+        <a href="#msds">02. 현장 QR 모바일 MSDS <i data-lucide="chevron-right" style="width:16px;height:16px;" aria-hidden="true"></i></a>
+        <a href="#dashboard">03. 경영진 보고 대시보드 <i data-lucide="chevron-right" style="width:16px;height:16px;" aria-hidden="true"></i></a>
+        <a href="#prompts">04. AI 질문 문장 복사하기 <i data-lucide="chevron-right" style="width:16px;height:16px;" aria-hidden="true"></i></a>
+        <a href="#security">05. 꼭 지킬 보안 수칙 <i data-lucide="chevron-right" style="width:16px;height:16px;" aria-hidden="true"></i></a>
+      </nav>
+    </div>
+  </div>
+
+  <main id="main-content">
+    <!-- =========================================================
+         HERO: KNDA Airy 3D Sculpture + Friendly Clear Intro
+         ========================================================= -->
+    <section id="hero" class="hero-section">
+      <p class="hero-ghost hero-ghost--1" aria-hidden="true">EHS WORK</p>
+      <p class="hero-ghost hero-ghost--2" aria-hidden="true">AI GUIDE</p>
+
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-visual-col">
+            <img
+              src="./assets/hero-ehs-3d.jpg"
+              alt="반도체 장비사 EHS 안전 방패, 대시보드 노트북, 모바일 QR 기기가 어우러진 3D 글래스 오브젝트"
+              class="hero-3d-img"
+              width="640"
+              height="640"
+            />
+          </div>
+
+          <div class="hero-copy-col">
+            <p class="hero-lead">
+              사수 없는 첫 보건관리자 출근,<br />
+              AI와 함께라면 막막하지 않아요
+            </p>
+            <h1 class="hero-title">EHS AI 워크가이드</h1>
+            <p class="hero-desc">
+              AI를 처음 써보셔도 괜찮습니다. 코딩을 몰라도<br />
+              법정 일정 관리부터 현장 QR 안내, 보고서 대시보드, 문서 초안까지<br />
+              실무에 어떻게 활용할 수 있는지 아래에서 직접 눌러보세요.
+            </p>
+            <div class="hero-actions">
+              <a href="#overview" class="btn-knda-primary">
+                <span>4가지 활용법 보기</span>
+                <i data-lucide="chevron-right" style="width:18px;height:18px;" aria-hidden="true"></i>
+              </a>
+              <a href="#security" class="btn-knda-mint">
+                <span>꼭 지킬 보안 수칙</span>
+                <i data-lucide="chevron-right" style="width:18px;height:18px;" aria-hidden="true"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 1: OVERVIEW FIRST — AI로 할 수 있는 4가지 (KNDA .benefits)
+         ========================================================= -->
+    <section id="overview" class="benefits-sec">
+      <p class="benefit-word word-1" aria-hidden="true">EHS WORKGUIDE</p>
+      <p class="benefit-word word-2" aria-hidden="true">SMART BENEFITS</p>
+
+      <div class="container">
+        <div class="benefits-grid">
+          <div class="benefit-copy scrub-heading">
+            <h2><em>AI를 활용하면</em><br />이런 일을 할 수 있어요</h2>
+            <p>
+              어려운 프로그램이나 코딩 없이,<br />
+              혼자서도 보건 실무를 이렇게 편하게 바꿀 수 있습니다.
+            </p>
+            <a href="#tracker" class="btn-benefit-white">
+              <span>아래에서 직접 눌러보기</span>
+              <i data-lucide="chevron-right" style="width:17px;height:17px;" aria-hidden="true"></i>
+            </a>
+          </div>
+
+          <div class="benefit-cards">
+            <a href="#tracker" class="benefit-card">
+              <img src="./assets/icon-tracker-3d-alpha.png" alt="" width="204" height="204" />
+              <h3>법정 일정 트래커</h3>
+              <p>입사 첫 주부터 놓치면 과태료가 나오는 8가지 필수 일정을 체크리스트로 관리해요.</p>
+            </a>
+
+            <a href="#msds" class="benefit-card">
+              <img src="./assets/icon-msds-3d-alpha.png" alt="" width="204" height="204" />
+              <h3>QR 모바일 MSDS</h3>
+              <p>두꺼운 화학물질 설명서 대신, 보관함 QR을 찍어 보호구와 응급조치를 3초 만에 확인해요.</p>
+            </a>
+
+            <a href="#dashboard" class="benefit-card">
+              <img src="./assets/icon-dashboard-3d-alpha.png" alt="" width="204" height="204" />
+              <h3>통합 보고 대시보드</h3>
+              <p>평소 쓰던 엑셀 파일만 올리면 경영진·원청 보고용 차트가 내 컴퓨터에서 바로 그려져요.</p>
+            </a>
+
+            <a href="#prompts" class="benefit-card">
+              <img src="./assets/icon-prompt-3d-alpha.png" alt="" width="204" height="204" />
+              <h3>AI 문서 초안 작성</h3>
+              <p>막막한 위험성평가·안내문·회의록도 AI 대화창에 질문 문장만 붙여넣으면 1분 만에 초안이 나와요.</p>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 2: INTERACTIVE 8-ITEM LEGAL TRACKER (#tracker)
+         ========================================================= -->
+    <section id="tracker" class="tracker-sec">
+      <div class="container">
+        <div class="tracker-head scrub-heading">
+          <div>
+            <h2>입사 직후 놓치면 안 되는 <em>법정 의무 일정</em></h2>
+            <p>직접 코딩할 필요 없이, 회사 업종과 인원만 AI에 알려주면 핵심 일정을 뽑아 아래처럼 바로 체크하는 관리 화면으로 쓸 수 있어요.</p>
+          </div>
+
+          <div class="tracker-status-bar">
+            <div class="tracker-progress-track" aria-hidden="true">
+              <div id="tracker-progress-bar" class="tracker-progress-fill"></div>
+            </div>
+            <span id="tracker-progress-text" class="tracker-progress-label">0% · 0/8</span>
+            <button id="tracker-reset-btn" type="button" class="btn-reset">
+              <i data-lucide="rotate-ccw" style="width:14px;height:14px;" aria-hidden="true"></i>
+              <span>초기화</span>
+            </button>
+          </div>
+        </div>
+
+        <ol class="ai-how-strip" aria-label="AI로 법정 일정 체크리스트 만드는 3단계">
+          <li class="ai-how-item">
+            <span class="howto-num">1</span>
+            <div>
+              <div class="ai-how-title">회사 업종·인원만 AI에 알려주기</div>
+              <p class="ai-how-desc">반도체 장비사·260명처럼 회사 조건만 입력하면 챙겨야 할 법정 보건 의무를 자동으로 찾아줍니다.</p>
+            </div>
+          </li>
+          <li class="ai-how-item">
+            <span class="howto-num">2</span>
+            <div>
+              <div class="ai-how-title">기한별 체크리스트 자동 정리</div>
+              <p class="ai-how-desc">입사 첫 달·분기·반기별로 놓치기 쉬운 일정과 필수 증빙을 한눈에 정리해 줍니다.</p>
+            </div>
+          </li>
+          <li class="ai-how-item">
+            <span class="howto-num">3</span>
+            <div>
+              <div class="ai-how-title">PC에서 바로 체크하는 화면으로 활용</div>
+              <p class="ai-how-desc">코딩을 몰라도 정리된 일정은 아래처럼 클릭해 관리하는 파일 형태로 만들어 바로 쓸 수 있습니다.</p>
+            </div>
+          </li>
+        </ol>
+
+        <div class="tracker-toolbar">
+          <div id="tracker-tabs" class="filter-tabs" role="tablist" aria-label="일정 분류 필터"></div>
+        </div>
+
+        <div id="tracker-list" class="tracker-list"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 3: PICKCARE 3-COL ACCORDION + PHONE + DETAIL (#msds)
+         ========================================================= -->
+    <section id="msds" class="pickcare-split-section">
+      <div class="container">
+        <div class="pickcare-head scrub-heading">
+          <h2 class="pickcare-title">두꺼운 문서 대신,<br /><em>3초 모바일 MSDS</em></h2>
+          <p class="pickcare-sub">직접 코딩할 필요 없이, 수십 쪽짜리 화학물질 문서에서 AI로 핵심만 뽑아 아래 같은 스마트폰 안내 화면으로 만들어 쓸 수 있어요. 왼쪽 약품을 눌러 완성 예시를 확인해 보세요.</p>
+        </div>
+
+        <ol class="ai-how-strip" aria-label="AI로 모바일 MSDS 만드는 3단계">
+          <li class="ai-how-item">
+            <span class="howto-num">1</span>
+            <div>
+              <div class="ai-how-title">AI로 핵심 3가지만 요약</div>
+              <p class="ai-how-desc">두꺼운 MSDS 문서에서 유해성·필수 보호구·응급조치만 AI로 짧게 추려 초안을 뽑습니다.</p>
+            </div>
+          </li>
+          <li class="ai-how-item">
+            <span class="howto-num">2</span>
+            <div>
+              <div class="ai-how-title">스마트폰용 안내 화면으로 정리</div>
+              <p class="ai-how-desc">요약한 내용을 작업자가 폰으로 3초 만에 보기 좋은 파일 형태 화면으로 만들어 바로 씁니다.</p>
+            </div>
+          </li>
+          <li class="ai-how-item">
+            <span class="howto-num">3</span>
+            <div>
+              <div class="ai-how-title">QR 스티커 출력·부착</div>
+              <p class="ai-how-desc">완성된 화면을 무료 QR코드로 뽑아 약품 보관함 옆에 붙여두면 현장 배포가 끝납니다.</p>
+            </div>
+          </li>
+        </ol>
+
+        <div class="pickcare-3col">
+          <div id="msds-selector" class="msds-accordion" role="tablist" aria-label="취급 화학물질 선택"></div>
+
+          <div class="msds-phone-col">
+            <div id="msds-phone-frame" class="phone-frame" aria-label="모바일 MSDS 미리보기 화면">
+              <div class="phone-notch" aria-hidden="true"></div>
+              <div id="msds-phone-screen" class="phone-screen"></div>
+            </div>
+          </div>
+
+          <div id="msds-detail-card" class="pickcare-detail-card"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 4: CLEAN ANTI-SLOP EXECUTIVE DASHBOARD (#dashboard)
+         ========================================================= -->
+    <section id="dashboard" class="zone-dash-section">
+      <div class="container">
+        <div class="dash-header-row scrub-heading">
+          <h2 class="zone-title">엑셀만 올리면 끝, 경영진 보고 대시보드</h2>
+          <p class="zone-desc">직접 코딩할 필요 없이, AI로 보고용 화면 틀을 파일 형태로 한 번만 만들어 두면 매달 엑셀만 불러와 자동 집계할 수 있어요.</p>
+        </div>
+
+        <ol class="ai-how-strip" aria-label="AI로 보고용 대시보드 만드는 3단계">
+          <li class="ai-how-item">
+            <span class="howto-num">1</span>
+            <div>
+              <div class="ai-how-title">AI로 보고용 화면 틀 준비</div>
+              <p class="ai-how-desc">부서별 수검률·교육 이수율 항목만 정리해 두면, AI가 필요한 대시보드 화면을 파일 형태로 만들어 줍니다.</p>
+            </div>
+          </li>
+          <li class="ai-how-item">
+            <span class="howto-num">2</span>
+            <div>
+              <div class="ai-how-title">내 PC에서 엑셀만 불러오기</div>
+              <p class="ai-how-desc">실제 직원 명단은 외부 AI에 올리지 않고, 내 컴퓨터에 저장된 화면에서 평소 쓰던 엑셀만 안전하게 엽니다.</p>
+            </div>
+          </li>
+          <li class="ai-how-item">
+            <span class="howto-num">3</span>
+            <div>
+              <div class="ai-how-title">보고서 캡처·즉시 공유</div>
+              <p class="ai-how-desc">자동으로 계산된 수검률과 만료 임박 알림을 그대로 경영진·원청 보고에 활용합니다.</p>
+            </div>
+          </li>
+        </ol>
+
+        <div class="dash-toolbar">
+          <div id="dash-tabs" class="dash-tabs" role="tablist" aria-label="대시보드 지표 선택"></div>
+          <span class="dash-example-note">예시 데이터 · 260명 규모 가상 사업장</span>
+        </div>
+
+        <div id="dash-kpis" class="exec-kpi-grid"></div>
+
+        <div class="exec-body-grid">
+          <div class="exec-chart-card">
+            <div class="zone-board-head">
+              <h3 id="dash-chart-title" class="zone-board-title">부서별 진행 현황</h3>
+              <span class="zone-board-badge">목표 기준 100%</span>
+            </div>
+            <div id="dash-bars" class="exec-bars-list"></div>
+          </div>
+
+          <div id="dash-alert" class="dash-alert"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 5: KNDA `.intro` — AI 질문 문장 3종 + 초보자 3단계 안내 (#prompts)
+         ========================================================= -->
+    <section id="prompts" class="intro-sec">
+      <img src="./assets/knda/main-sec4-deco-left.png" alt="" class="intro-float intro-left" aria-hidden="true" />
+      <img src="./assets/knda/main-sec4-deco-right.png" alt="" class="intro-float intro-right" aria-hidden="true" />
+
+      <div class="container intro-inner">
+        <div class="intro-head scrub-heading">
+          <small>ChatGPT·Gemini에 그대로 붙여넣는</small>
+          <h2><em>AI 질문</em> 문장 3종</h2>
+          <p>
+            AI에게 일을 시키는 질문 문장(프롬프트)입니다.<br />
+            <b>카드를 고른 뒤 복사해서 AI 대화창에 붙여넣어 보세요.</b>
+          </p>
+        </div>
+
+        <div id="prompt-trio" class="intro-cards" role="tablist" aria-label="AI 실무 질문 문장 3종">
+          <button type="button" role="tab" aria-selected="true" data-select-prompt="p1" class="intro-card is-selected">
+            <img src="./assets/icon-prompt-3d-alpha.png" alt="" width="248" height="248" />
+            <h3>위험성평가 초안</h3>
+            <p>장비 조립·배선 공정 유해위험요인 표를 1분 만에 작성</p>
+            <span class="intro-card-active-tag">선택됨 · 아래에서 복사</span>
+          </button>
+
+          <button type="button" role="tab" aria-selected="false" data-select-prompt="p2" class="intro-card">
+            <img src="./assets/icon-tracker-3d-alpha.png" alt="" width="248" height="248" />
+            <h3>사후관리 안내문</h3>
+            <p>고혈압·소음성 난청 근로자용 1페이지 건강 안내문</p>
+            <span class="intro-card-active-tag">선택됨 · 아래에서 복사</span>
+          </button>
+
+          <button type="button" role="tab" aria-selected="false" data-select-prompt="p3" class="intro-card">
+            <img src="./assets/icon-dashboard-3d-alpha.png" alt="" width="248" height="248" />
+            <h3>산안위 회의록</h3>
+            <p>260명 제조업 분기별 법정 필수 기재 항목 완비</p>
+            <span class="intro-card-active-tag">선택됨 · 아래에서 복사</span>
+          </button>
+        </div>
+
+        <!-- Beginner 3-Step Guide + Live Prompt Workbench -->
+        <div class="prompt-workbench">
+          <ol class="howto-steps" aria-label="AI 질문 문장 사용 방법 3단계">
+            <li><span class="howto-num">1</span><span>아래 <strong>질문 문장 복사</strong> 버튼 누르기</span></li>
+            <li><span class="howto-num">2</span><span>ChatGPT·Gemini·Claude 대화창에 붙여넣기</span></li>
+            <li><span class="howto-num">3</span><span>인원·공정만 우리 회사 내용으로 바꿔 전송</span></li>
+          </ol>
+
+          <div class="prompt-wb-top">
+            <h3 id="prompt-wb-title" class="prompt-wb-title">반도체 장비 조립·배선 공정 위험성평가 초안 생성</h3>
+            <div class="prompt-actions">
+              <button type="button" id="btn-copy-active-prompt" class="btn-copy">
+                <i data-lucide="copy" style="width:14px;height:14px;" aria-hidden="true"></i>
+                <span>질문 문장 복사</span>
+              </button>
+              <button type="button" id="btn-toggle-active-sample" class="btn-sample" aria-expanded="true" aria-controls="active-prompt-sample">
+                <span id="btn-toggle-sample-label">AI 답변 예시 접기</span>
+                <i data-lucide="chevron-down" class="sample-chevron" style="width:14px;height:14px;" aria-hidden="true"></i>
+              </button>
+            </div>
+          </div>
+          <div id="active-prompt-body" class="prompt-body"></div>
+          <div id="active-prompt-sample" class="prompt-sample"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 6: SECURITY BAND (Plain Everyday Language)
+         ========================================================= -->
+    <section id="security" class="security-section">
+      <div class="container">
+        <div class="security-head scrub-heading">
+          <div class="security-kicker">AI를 안전하게 쓰는 법</div>
+          <h2 class="security-title">출근 후 AI를 쓸 때 이것만 꼭 기억하세요</h2>
+        </div>
+
+        <div class="security-grid">
+          <div class="security-rule">
+            <div class="security-rule-head security-rule-head--warn">
+              <i data-lucide="shield-alert" style="width:22px;height:22px;" aria-hidden="true"></i>
+              <span>외부 AI 대화창에 절대 넣지 말 것</span>
+            </div>
+            <p>
+              <strong>직원 이름·사번·건강진단 결과 같은 개인정보와 원청(삼성·하이닉스) 기밀 문서·설비 도면</strong>은 ChatGPT 같은 외부 AI 대화창에 절대 입력하지 마세요.
+            </p>
+          </div>
+
+          <div class="security-rule">
+            <div class="security-rule-head security-rule-head--safe">
+              <i data-lucide="shield-check" style="width:22px;height:22px;" aria-hidden="true"></i>
+              <span>안전하게 활용하는 방법</span>
+            </div>
+            <p>
+              문서 양식이나 도구의 <strong>'빈 틀'만 AI로 만들고</strong>, 실제 직원 명단이나 검진 데이터는 인터넷 없이 <strong>내 컴퓨터에서만 열리는 웹 파일</strong>로 처리하면 사외 유출 걱정 없이 안전합니다.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-note">
+          <div class="footer-note-title">코딩이나 AI를 잘 몰라도 괜찮습니다.</div>
+          <p class="footer-note-desc">
+            출근 후 실제로 필요한 도구나 양식이 생기면 현장 업무에 맞춰 언제든 함께 만들고 확장할 수 있습니다. 본 페이지의 대시보드 수치와 생성 결과는 모두 예시 데이터입니다.
+          </p>
+        </div>
+
+        <nav class="footer-links" aria-label="하단 섹션 바로가기">
+          <a href="#overview">4가지 활용법</a>
+          <a href="#tracker">일정 트래커</a>
+          <a href="#msds">QR MSDS</a>
+          <a href="#dashboard">통합 대시보드</a>
+          <a href="#prompts">AI 질문 복사</a>
+          <a href="#security">보안 수칙</a>
+        </nav>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-copy">EHS AI 워크가이드 · 신입 보건관리자를 위한 AI 실무 활용 미리보기</p>
+        <div class="footer-wordmark" aria-hidden="true">EHS WORKGUIDE</div>
+      </div>
+    </div>
+  </footer>
+
+  <button type="button" id="scroll-top-btn" class="scroll-top-btn" aria-label="맨 위로 이동">
+    <i data-lucide="arrow-up" style="width:22px;height:22px;" aria-hidden="true"></i>
+  </button>
+
+  <div id="toast" class="toast" role="status" aria-live="polite">
+    <i data-lucide="check-circle-2" style="width:16px;height:16px;color:#34d399;" aria-hidden="true"></i>
+    <span id="toast-message">질문 문장을 복사했습니다.</span>
+  </div>
+</body>
+</html>
