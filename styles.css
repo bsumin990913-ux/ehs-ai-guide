@@ -760,35 +760,36 @@ input:focus-visible {
   opacity: 1;
 }
 
-/* Prompt Workbench cleanly sitting on the white ground below the dome */
+/* Prompt Workbench — Flat Architectural Layout (Zero Nested Boxes) */
 .prompt-workbench {
   max-width: 1080px;
   margin: 0 auto;
-  padding: 32px 36px;
-  border-radius: 32px;
-  background: #f5faff;
-  border: 1px solid #d9e9fc;
+  padding: 12px 0 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
 }
 
 .howto-steps {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
-  padding-bottom: 22px;
-  margin-bottom: 22px;
-  border-bottom: 1px solid #d9e9fc;
+  gap: 20px;
+  padding: 20px 0;
+  margin-bottom: 32px;
+  border-top: 1.5px solid #14151a;
+  border-bottom: 1px solid #e2e8f0;
 }
 
 .howto-steps li {
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 16px 18px;
-  border-radius: 16px;
-  background: #ffffff;
-  border: 1px solid #e2ecf8;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
   font-size: 16px;
-  font-weight: 600;
+  font-weight: 700;
   color: var(--ink-primary);
   line-height: 1.45;
 }
@@ -915,25 +916,25 @@ input:focus-visible {
 }
 
 .prompt-body {
-  padding: 20px 24px;
+  padding: 24px 28px;
   border-radius: 18px;
-  background: #ffffff;
-  border: 1px solid #e2ecf8;
-  font-size: 15px;
-  line-height: 1.72;
-  color: var(--ink-secondary);
+  background: #f8fafc;
+  border: 1.5px solid #e2e8f0;
+  font-size: 16px;
+  line-height: 1.75;
+  color: #344054;
   white-space: pre-line;
 }
 
 .prompt-sample {
-  margin-top: 12px;
-  padding: 20px 24px;
+  margin-top: 14px;
+  padding: 24px 28px;
   border-radius: 18px;
-  background: #eaf3ff;
-  border: 1px solid #c3dcff;
-  font-size: 14.5px;
-  line-height: 1.72;
-  color: var(--navy-deep);
+  background: #ffffff;
+  border: 1.5px solid #cbd5e1;
+  font-size: 15.5px;
+  line-height: 1.75;
+  color: var(--ink-primary);
   white-space: pre-line;
 }
 
@@ -1894,7 +1895,7 @@ input:focus-visible {
   .exec-kpi-grid { grid-template-columns: 1fr; }
   .exec-chart-card, .dash-alert { padding: 22px; }
   .security-grid { grid-template-columns: 1fr; }
-  .prompt-workbench { padding: 20px; border-radius: 22px; }
+  .prompt-body, .prompt-sample { padding: 18px 20px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
